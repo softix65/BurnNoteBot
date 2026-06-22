@@ -1,0 +1,42 @@
+Burn Note Bot — Windows setup
+================================
+
+1. Put these files in ONE folder (e.g. Desktop\BurnNoteBot):
+   - BurnNoteBot.exe
+   - .env  (you create this — see step 2)
+
+2. Create your .env file:
+   - Copy env.example.txt to .env
+   - Open .env in Notepad and fill in:
+     * TELEGRAM_BOT_TOKEN  (from @BotFather)
+     * TELEGRAM_ALLOWED_USER_IDS  (from @userinfobot)
+     * TAOSTATS_API_KEY  (from https://taostats.io/pro/)
+
+3. Run BurnNoteBot.exe
+   - A black console window opens — leave it open
+   - Open your bot in Telegram and send /start
+
+4. Commands in Telegram
+   /start     — help
+   /subnets   — list all subnet names
+   /incentives — max incentive per subnet (manual)
+
+5. Automatic alerts (background)
+   While the .exe is running, the bot checks max incentive every ~2 minutes.
+   You get a message when a subnet drops from 1.0 to below 1.0.
+
+6. Optional .env settings
+   INCENTIVE_MONITOR_ENABLED=true
+   INCENTIVE_MONITOR_INTERVAL_SEC=120
+   TAOSTATS_METAGRAPH_DELAY_SEC=1.0
+
+7. Many Telegram users on ONE bot
+   In .env, separate multiple user IDs with commas:
+   TELEGRAM_ALLOWED_USER_IDS=111111,222222,333333
+
+8. Troubleshooting
+   - "Set TELEGRAM_BOT_TOKEN" → .env is missing or in the wrong folder
+   - 429 errors → increase TAOSTATS_METAGRAPH_DELAY_SEC=1.5 in .env
+   - Bot stops when you close the console window
+
+Do NOT share your .env file — it contains secret keys.

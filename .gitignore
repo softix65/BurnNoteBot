@@ -1,0 +1,9 @@
+.env
+.incentive_monitor_state.json
+.venv/
+build/
+dist/
+*.spec.bak
+__pycache__/
+*.pyc
+.Python
